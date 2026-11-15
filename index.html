@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Justine Barlaan | Web Developer</title>
+  <meta name="description"
+    content="Justine Barlaan is a web developer and the lead developer of Go Bike, a Laravel platform and Flutter app for community health volunteers and responders.">
+  <meta property="og:title" content="Justine Barlaan | Web Developer">
+  <meta property="og:description"
+    content="Web developer. Lead developer of Go Bike, a Laravel platform and Flutter app.">
+  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)">
+  <script>
+    /* Runs before first paint: marks JS as available and restores the saved theme, so there is no flash. */
+    document.documentElement.classList.add('js');
+    try { const saved = localStorage.getItem('theme'); if (saved) document.documentElement.dataset.theme = saved; } catch { }
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="Justine Barlaan, home">JB<span class="accent">.</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
+        </svg>
+      </button>
+      <a class="btn header-resume" href="assets/justine-barlaan-cv.pdf" download>CV</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top">
+      <p class="mono rise">Web Developer</p>
+      <h1>
+        <span class="rise" style="--i:1">Justine Barlaan</span>
+        <span class="rise" style="--i:2">builds web and mobile</span>
+        <span class="rise" style="--i:3">apps people <span class="accent">rely on.</span></span>
+      </h1>
+      <p class="lead rise" style="--i:4">I led development of Go Bike, a live Laravel platform and Flutter app built for
+        community health volunteers and emergency responders in Pangasinan, Philippines.</p>
+      <div class="actions rise" style="--i:5">
+        <a class="btn btn--primary" href="gobike.html">View Go Bike <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <section class="section container grid" id="work">
+      <h2 class="label mono"><span class="accent">01</span> Work</h2>
+      <article class="section-body reveal">
+        <a class="project__cover" href="gobike.html" tabindex="-1" aria-hidden="true"><img
+            src="assets/images/gobike-website.webp" width="1600" height="702" alt=""></a>
+        <div class="project__info">
+          <div>
+            <h3 class="project__title vt-title"><a href="gobike.html">Go Bike Project</a></h3>
+            <p class="muted">A website, admin system and mobile app that help a volunteer organization run health
+              check-ups, community patrols and emergency response.</p>
+            <ul class="tags">
+              <li class="tag">Laravel</li>
+              <li class="tag">Flutter</li>
+              <li class="tag">MySQL</li>
+              <li class="tag">Tailwind CSS</li>
+              <li class="tag">Leaflet</li>
+            </ul>
+          </div>
+          <div>
+            <dl class="meta">
+              <dt class="mono">Role</dt>
+              <dd>Lead developer</dd>
+              <dt class="mono">Year</dt>
+              <dd>2026</dd>
+              <dt class="mono">Type</dt>
+              <dd>Thesis project, web + Android</dd>
+            </dl>
+            <ul class="link-list">
+              <li><a class="link" href="gobike.html">Read the case study <span class="arrow"
+                    aria-hidden="true">→</span></a></li>
+              <li><a class="link" href="https://gobikeproject.org" target="_blank" rel="noopener">Live site <span
+                    class="arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section container grid" id="about">
+      <h2 class="label mono"><span class="accent">02</span> About</h2>
+      <div class="section-body reveal">
+        <p class="lead">I like building software that has a real job to do: clear to use, quick to load, and dependable
+          when it matters.</p>
+        <p class="muted">For our thesis I led development of Go Bike: a Laravel website and admin system, plus RondaGo,
+          a Flutter app for responders and residents. I worked on it end to end, from database design and APIs to the
+          interface, testing and deployment.</p>
+      </div>
+    </section>
+
+    <section class="section container grid" id="stack">
+      <h2 class="label mono"><span class="accent">03</span> Stack</h2>
+      <div class="section-body reveal">
+        <p class="lead">The tools I used to design, build and ship Go Bike.</p>
+        <div class="cols">
+          <div>
+            <h3 class="mono">Back end</h3>
+            <ul>
+              <li>PHP 8.4</li>
+              <li>Laravel 13</li>
+              <li>MySQL</li>
+              <li>Sanctum</li>
+              <li>Pest</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mono">Front end</h3>
+            <ul>
+              <li>HTML &amp; CSS</li>
+              <li>JavaScript</li>
+              <li>Blade</li>
+              <li>Tailwind CSS 4</li>
+              <li>Vite</li>
+              <li>Leaflet</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mono">Mobile</h3>
+            <ul>
+              <li>Flutter</li>
+              <li>Dart</li>
+              <li>Firebase Cloud Messaging</li>
+              <li>flutter_map</li>
+              <li>Geolocator</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mono">Services &amp; tools</h3>
+            <ul>
+              <li>PayPal</li>
+              <li>PayMongo</li>
+              <li>Google Sign-In</li>
+              <li>S3 storage</li>
+              <li>Hostinger</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container grid" id="experience">
+      <h2 class="label mono"><span class="accent">04</span> Experience</h2>
+      <div class="section-body reveal">
+        <ul class="timeline">
+          <li>
+            <span class="mono">2026</span>
+            <div>
+              <h3>Lead developer, Go Bike Project</h3>
+              <p class="muted">Thesis project. Built the website, admin system and the RondaGo mobile app.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">2023 - 2027</span>
+            <div>
+              <h3>Bachelor of Science in Information Technology</h3>
+              <p class="muted">Pangasinan State University</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">2023</span>
+            <div>
+              <h3>Responsive Web Design Certification</h3>
+              <p class="muted">freeCodeCamp, about 300 hours of coursework. <a class="link"
+                  href="https://www.freecodecamp.org/certification/justineeee/responsive-web-design" target="_blank"
+                  rel="noopener">Verify <span class="arrow" aria-hidden="true">↗</span></a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section container grid" id="contact">
+      <h2 class="label mono"><span class="accent">05</span> Contact</h2>
+      <div class="section-body reveal">
+        <p class="lead">Have a role or a project in mind? I'd be glad to hear about it.</p>
+
+        <p class="contact-email">
+          <a class="link" href="mailto:justineocsanbarlaan@gmail.com">justineocsanbarlaan@gmail.com</a>
+          <button class="btn" type="button" aria-live="polite" data-copy="justineocsanbarlaan@gmail.com">Copy</button>
+        </p>
+
+        <ul class="link-list">
+          <li><a class="link" href="https://github.com/jxtin3" target="_blank" rel="noopener">GitHub <span class="arrow"
+                aria-hidden="true">↗</span></a></li>
+          <li><a class="link" href="https://www.linkedin.com/in/justinebarlaan/" target="_blank" rel="noopener">LinkedIn
+              <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="link" href="https://web.facebook.com/itzzurjxstine/" target="_blank" rel="noopener">Facebook
+              <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="link" href="assets/justine-barlaan-cv.pdf" download>CV <span class="arrow"
+                aria-hidden="true">↓</span></a></li>
+        </ul>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container mono">
+      <p>© 2026 Justine Barlaan</p>
+      <p>All Rights Reserved</p>
+    </div>
+  </footer>
+</body>
+
+</html>

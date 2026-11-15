@@ -1,0 +1,116 @@
+/* Components: header, buttons, tags, hero, project, stack, timeline, contact, footer. */
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: var(--z-header); background: var(--bg); border-bottom: 1px solid var(--border); }
+.site-header .container { display: flex; align-items: center; gap: var(--space-4); height: var(--header-h); }
+.brand { font-weight: 700; letter-spacing: -0.02em; }
+.nav { display: flex; gap: var(--space-4); margin-left: auto; font-size: var(--text-sm); }
+.nav a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--muted); transition: color var(--dur-fast); }
+.nav a:hover, .nav a[aria-current] { color: var(--text); }
+.site-header .header-resume { display: none; }
+@media (min-width: 48rem) {
+  .nav { gap: var(--space-6); }
+  .site-header .header-resume { display: inline-flex; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--target); padding-inline: var(--space-5);
+  border: 1px solid var(--text); border-radius: var(--radius); background: transparent;
+  font-size: var(--text-sm); font-weight: 500;
+  transition: var(--dur-fast) var(--ease-out); transition-property: background-color, border-color, color, transform;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--text); color: var(--bg); }
+.btn--primary:hover { background: var(--accent); color: var(--on-accent); }
+.icon-btn { display: grid; place-items: center; width: var(--target); height: var(--target); border: 0; border-radius: var(--radius); background: transparent; }
+.icon-btn svg { transition: transform var(--dur) var(--ease-out); }
+.icon-btn:hover svg { transform: rotate(180deg); }
+.arrow { display: inline-block; transition: transform var(--dur) var(--ease-out); }
+a:hover > .arrow { transform: translateX(4px); }
+a:hover > .arrow--back { transform: translateX(-4px); }
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tag { padding: var(--space-1) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-pill); font: 400 var(--text-xs) / var(--leading-body) var(--font-mono); }
+
+/* Hero: each .rise child lifts in, staggered by --i */
+.hero { padding-block: var(--space-8) var(--space-9); }
+.hero h1 { margin-block: var(--space-5) var(--space-6); }
+.hero h1 > span { display: block; }
+.hero .lead { color: var(--muted); }
+.hero > .meta, .hero > .project__cover { margin-top: var(--space-7); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-7); }
+.rise { animation: rise var(--dur-slow) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(0.5em); } }
+@media (min-width: 48rem) {
+  .hero { padding-block: var(--space-10); }
+}
+
+/* Project */
+.project__cover {
+  display: grid; place-items: center; aspect-ratio: 16 / 7; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  view-transition-name: gobike-cover;
+}
+.project__cover > * { transition: transform var(--dur-slow) var(--ease-out); }
+a.project__cover:hover > * { transform: scale(1.02); }
+.project__cover img { width: 100%; height: 100%; object-fit: cover; }
+.project__logo { width: 4.5rem; height: auto; margin-top: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius); }
+.project__info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-6) var(--gutter); }
+.project__info > div > * + * { margin-top: var(--space-4); }
+.project__title { font-size: var(--text-xl); }
+.vt-title { view-transition-name: gobike-title; }
+
+/* Case study: big numbers, screenshot slots, closing link */
+.stat { display: block; font-size: var(--text-2xl); font-weight: 600; line-height: var(--leading-tight); letter-spacing: -0.02em; }
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--gutter); }
+.shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: calc(var(--radius) * 2); }
+.shot figcaption { margin-top: var(--space-3); }
+@media (min-width: 48rem) {
+  .shots { grid-template-columns: repeat(4, 1fr); }
+}
+.next { margin-top: var(--space-4); }
+.next a { transition: color var(--dur-fast); }
+.next a:hover { color: var(--accent); }
+
+/* Key / value list */
+.meta { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3) var(--space-5); align-items: baseline; }
+
+/* Lists of links, stack columns */
+.link-list { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-7) var(--gutter); }
+.cols h3 { margin-bottom: var(--space-4); }
+.cols li + li { margin-top: var(--space-2); }
+
+/* Timeline */
+.timeline li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-4); align-items: baseline; padding-block: var(--space-5); border-top: 1px solid var(--border); }
+.timeline li:first-child { padding-top: 0; border-top: 0; }
+
+/* Contact */
+.contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); max-width: none; font-size: var(--text-xl); overflow-wrap: anywhere; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); }
+.site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-6); }
+
+/* Scroll reveal: hidden only when JS is running (html.js), so no-JS visitors see everything */
+.js .reveal > * { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+.js .reveal > :nth-child(2) { transition-delay: 80ms; }
+.js .reveal > :nth-child(n+3) { transition-delay: 160ms; }
+.js .reveal.is-visible > * { opacity: 1; transform: none; }
+
+/* Theme switch: the new theme opens as a circle from the toggle (position set by main.js) */
+.theme-switch::view-transition-old(root) { animation: none; }
+.theme-switch::view-transition-new(root) { animation: reveal var(--dur-slow) var(--ease-out); }
+.theme-switch :is(.vt-title, .project__cover) { view-transition-name: none; }
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y)); }
+}
+
+/* Controls that need JS stay hidden without it */
+html:not(.js) :is(#theme-toggle, [data-copy]) { display: none; }
+[data-copy] { min-width: 5.5rem; }

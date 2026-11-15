@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Bike Project | Justine Barlaan</title>
+  <meta name="description"
+    content="Case study: Go Bike, a Laravel website, admin system and Flutter app for community health volunteers and emergency responders in Pangasinan.">
+  <meta property="og:title" content="Go Bike Project | Justine Barlaan">
+  <meta property="og:description"
+    content="How I led development of a Laravel platform and Flutter app for community responders.">
+  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)">
+  <script>
+    /* Runs before first paint: marks JS as available and restores the saved theme, so there is no flash. */
+    document.documentElement.classList.add('js');
+    try { const saved = localStorage.getItem('theme'); if (saved) document.documentElement.dataset.theme = saved; } catch { }
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Justine Barlaan, home">JB<span class="accent">.</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#work" aria-current="page">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#stack">Stack</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
+        </svg>
+      </button>
+      <a class="btn header-resume" href="assets/justine-barlaan-cv.pdf" download>CV</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <p class="rise"><a class="link" href="index.html#work"><span class="arrow arrow--back" aria-hidden="true">←</span>
+          All work</a></p>
+      <img class="project__logo" src="assets/images/gobike-logo.png" width="690" height="690" alt="Go Bike logo">
+      <h1 class="vt-title">Go Bike Project</h1>
+      <p class="lead rise" style="--i:1">A website, admin system and mobile app that help a volunteer organization run
+        health check-ups, community patrols and emergency response.</p>
+      <dl class="meta rise" style="--i:2">
+        <dt class="mono">Role</dt>
+        <dd>Lead developer, thesis team</dd>
+        <dt class="mono">Timeline</dt>
+        <dd>June 2026 to December 2026</dd>
+        <dt class="mono">Platforms</dt>
+        <dd>Web and Android</dd>
+        <dt class="mono">Live</dt>
+        <dd><a class="link" href="https://gobikeproject.org" target="_blank" rel="noopener">gobikeproject.org <span
+              class="arrow" aria-hidden="true">↗</span></a></dd>
+      </dl>
+      <div class="project__cover">
+        <img src="assets/images/gobike-website.webp" width="1600" height="702"
+          alt="Go Bike website home page: the headline Youth-Led Community Responders over a photo of volunteers on bicycles">
+      </div>
+    </section>
+
+    <section class="section container grid">
+      <h2 class="label mono"><span class="accent">01</span> Problem</h2>
+      <div class="section-body reveal">
+        <p class="lead">Go Bike sends youth volunteers out by bicycle to check on residents' health and to respond when
+          someone needs help.</p>
+        <p class="muted">That work has two audiences. The public needs to learn about the project, volunteer, ask for
+          training and donate. People in the field need something faster: GoBikers on patrol record check-ups as they
+          go, residents call for help, and coordinators have to see who is where. The thesis set out to serve both with
+          one system.</p>
+      </div>
+    </section>
+
+    <section class="section container grid">
+      <h2 class="label mono"><span class="accent">02</span> What I built</h2>
+      <div class="section-body reveal">
+        <div class="cols">
+          <div>
+            <h3>Public website</h3>
+            <ul class="muted">
+              <li>News and stories</li>
+              <li>Volunteer applications with ID upload</li>
+              <li>Training and chapter inquiries</li>
+              <li>Donation checkout</li>
+              <li>GoBot, a guide chatbot in English and Tagalog</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Admin system</h3>
+            <ul class="muted">
+              <li>Volunteer review and class scheduling</li>
+              <li>Patients, check-ups and follow-ups</li>
+              <li>SOS alerts and GoBiker assignment</li>
+              <li>Live map of GoBikers on patrol</li>
+              <li>Feedback and barangay reports</li>
+            </ul>
+          </div>
+          <div>
+            <h3>RondaGo app</h3>
+            <ul class="muted">
+              <li>Patrol tracking with distance</li>
+              <li>Check-ups recorded from visits</li>
+              <li>Resident SOS with photo or video</li>
+              <li>Push alerts and announcements</li>
+              <li>Google sign-in</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container grid">
+      <h2 class="label mono"><span class="accent">03</span> Decisions</h2>
+      <div class="section-body reveal">
+        <ul class="timeline">
+          <li>
+            <span class="mono">Live map</span>
+            <div>
+              <h3>Show only positions worth trusting</h3>
+              <p class="muted">The map refreshes every two seconds and moves each dot smoothly. Every position carries
+                an accuracy rating, and rough or stale ones stay off the map so coordinators are not misled.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">Dispatch</span>
+            <div>
+              <h3>Send help that can actually respond</h3>
+              <p class="muted">An SOS only reaches GoBikers who are online. An admin assigns one responder, and only
+                that person can see the emergency.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">Privacy</span>
+            <div>
+              <h3>Treat health and emergency data as private</h3>
+              <p class="muted">SOS media and volunteer IDs are stored privately, check-up consent is recorded, and
+                users can delete their account from the app.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">Quality</span>
+            <div>
+              <h3>Test it, then ship it</h3>
+              <p class="muted">Features are covered by automated Pest tests, and the site runs in production on shared
+                hosting.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section container grid">
+      <h2 class="label mono"><span class="accent">04</span> Stack</h2>
+      <div class="section-body reveal">
+        <dl class="meta">
+          <dt class="mono">Back end</dt>
+          <dd>PHP 8.4, Laravel 13, MySQL, Sanctum, Pest</dd>
+          <dt class="mono">Front end</dt>
+          <dd>Blade, Tailwind CSS 4, JavaScript, Vite, Leaflet</dd>
+          <dt class="mono">Mobile</dt>
+          <dd>Flutter, Dart, Firebase Cloud Messaging, flutter_map</dd>
+          <dt class="mono">Services</dt>
+          <dd>PayPal, PayMongo, Google Sign-In, S3 storage, Hostinger</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section container grid">
+      <h2 class="label mono"><span class="accent">05</span> Screens</h2>
+      <div class="section-body reveal">
+        <p class="lead">RondaGo, the mobile app, has one home for GoBikers on patrol and another for residents.</p>
+        <div class="shots">
+          <figure class="shot">
+            <img src="assets/images/rondago-splash.webp" width="640" height="1423" loading="lazy" alt="RondaGo splash screen with the Go Bike logo">
+            <figcaption class="mono">Splash</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/images/rondago-login.webp" width="640" height="1423" loading="lazy" alt="RondaGo login screen with email and password fields">
+            <figcaption class="mono">Login</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/images/rondago-gobiker-home.webp" width="640" height="1423" loading="lazy" alt="GoBiker home screen: today's assignment, a slide to start ronda control, a daily summary and quick actions">
+            <figcaption class="mono">GoBiker home</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/images/rondago-resident-home.webp" width="640" height="1423" loading="lazy" alt="Resident home screen: a large SOS button above medical history, home visit and map links">
+            <figcaption class="mono">Resident home</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container grid">
+      <h2 class="label mono"><span class="accent">06</span> Results</h2>
+      <div class="section-body reveal">
+        <div class="cols">
+          <p><span class="stat">450+</span> <span class="muted">commits across web and app</span></p>
+          <p><span class="stat">24</span> <span class="muted">data models</span></p>
+          <p><span class="stat">41</span> <span class="muted">database migrations</span></p>
+          <p><span class="stat">1.0.28</span> <span class="muted">current app version</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="mono">Next</p>
+      <h2 class="next"><a href="index.html#contact">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+      </h2>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container mono">
+      <p>© 2026 Justine Barlaan</p>
+      <p>All Rights Reserved</p>
+    </div>
+  </footer>
+</body>
+
+</html>

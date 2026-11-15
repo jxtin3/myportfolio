@@ -1,0 +1,33 @@
+/* CV: one A4 page. Colors and fonts come from tokens.css; sizes are print units. */
+@page { size: A4; margin: 0; }
+
+body { margin: 0; color: var(--text); font: 400 9.25pt / 1.42 var(--font-sans); }
+.sheet { box-sizing: border-box; width: 210mm; margin: 0 auto; padding: 10mm 15mm; background: var(--surface); }
+@media screen {
+  html { background: var(--border); }
+  .sheet { min-height: 297mm; margin-block: 8mm; }
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* Header */
+h1 { font-size: 27pt; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.title { margin-top: 2mm; font-size: 12.5pt; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm 8mm; margin-block: 4.5mm; padding: 0; list-style: none; }
+.contact li { display: flex; align-items: center; gap: 2.2mm; }
+.icon { flex: none; width: 3.6mm; height: 3.6mm; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Section heading: black square marker and a hairline rule */
+h2 { display: flex; align-items: center; gap: 2.5mm; margin: 4mm 0 2.5mm; padding-bottom: 1.5mm; border-bottom: 0.75pt solid var(--border); font-size: 12.5pt; font-weight: 700; }
+h2::before { content: ""; border: 1.7mm solid var(--text); }
+
+/* Entry: date or label on the left, content on the right */
+.entry { display: grid; grid-template-columns: 31mm 1fr; margin-bottom: 3mm; break-inside: avoid; }
+.entry:last-child { margin-bottom: 0; }
+.date { font-size: 9pt; font-weight: 700; line-height: 1.75; }
+h3 { font-size: 11pt; font-weight: 700; line-height: 1.35; }
+.sub { font-style: italic; color: var(--muted); }
+.entry ul { margin-top: 1mm; padding-left: 4mm; }
+.key { margin-top: 1mm; }
+.row { align-items: baseline; margin-bottom: 1.2mm; }
