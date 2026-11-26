@@ -1,4 +1,4 @@
-/* Intro splash: "It's me Justine" assembles out of a cloud of 3D particles, holds for a beat, then
+/* Intro splash: particles spread across the screen, gather into "It's me Justine", hold for a beat, then
    bursts toward the viewer while the page rises in behind it. Plays once per browser session.
    The head script decides whether it plays (html.has-intro); this module only runs the show. */
 import * as THREE from 'three';
@@ -62,42 +62,53 @@ function sampleText(step) {
 }
 
 const vertexShader = /* glsl */ `
-  attribute vec3 aStart;
+  attribute vec3 aStart;  // spread position: x, y as a share of the viewport, z as a share of the camera distance
   attribute vec3 aColor;
   attribute vec4 aRand;
+  uniform float uSpread;
   uniform float uProgress;
   uniform float uExit;
   uniform float uTime;
   uniform float uPx;
   uniform float uDpr;
   uniform float uCam;
+  uniform vec2 uView;
   varying vec3 vColor;
   varying float vAlpha;
 
   void main() {
-    // Assembly: each point leaves on its own delay and eases into its letter.
-    float t = clamp((uProgress - aRand.x * 0.4) / 0.6, 0.0, 1.0);
-    t = 1.0 - pow(1.0 - t, 3.0);
-    vec3 p = mix(aStart, position, t);
-    float swirl = (1.0 - t) * (aRand.y - 0.5) * 3.0;
+    float phase = aRand.z * 6.2832;
+
+    // Spread: every point fades in somewhere across the screen and drifts there, twinkling.
+    float appear = clamp((uSpread - aRand.w * 0.5) / 0.5, 0.0, 1.0);
+    vec3 from = vec3(aStart.xy * uView, aStart.z * uCam);
+    from.xy += vec2(sin(uTime * 0.7 + phase), cos(uTime * 0.55 + phase * 1.3)) * 18.0;
+
+    // Gather: each point streams to its place in the letters on its own delay, curving in.
+    float t = clamp((uProgress - aRand.x * 0.45) / 0.55, 0.0, 1.0);
+    t = t * t * (3.0 - 2.0 * t);
+    vec3 p = mix(from, position, t);
+    float swirl = (1.0 - t) * (1.0 - t) * (aRand.y - 0.5) * 2.4;
     float s = sin(swirl), c = cos(swirl);
-    p.xz = mat2(c, -s, s, c) * p.xz;
+    p.xy = mat2(c, -s, s, c) * p.xy;
 
     // At rest the letters breathe a little in depth.
-    p.z += sin(uTime * 1.6 + aRand.z * 6.2832) * 6.0 * t;
+    p.z += sin(uTime * 1.6 + phase) * 6.0 * t;
 
     // Exit: every point flies toward the camera and spreads out as it goes.
     float e = clamp((uExit - aRand.w * 0.35) / 0.65, 0.0, 1.0);
     e = e * e;
     p.xy *= 1.0 + e * (0.5 + aRand.y);
-    p.z += e * uCam * (0.55 + 0.4 * aRand.z);
+    p.z += e * uCam * 0.85 * (0.55 + 0.4 * aRand.z);
 
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = min(uPx * uDpr * (10.0 / -mv.z), 48.0 * uDpr);
+    float size = mix(0.6 + aRand.w * 0.9, 1.0, t) * (0.4 + 0.6 * appear);
+    gl_PointSize = min(uPx * uDpr * size * (10.0 / -mv.z), 48.0 * uDpr);
 
+    float twinkle = mix(0.55 + 0.45 * sin(uTime * 2.5 + phase * 7.0), 1.0, t);
     vColor = aColor;
-    vAlpha = (0.35 + 0.65 * t) * (1.0 - e);
+    vAlpha = appear * twinkle * (0.6 + 0.4 * t) * (1.0 - e);
   }
 `;
 
@@ -152,14 +163,12 @@ async function run() {
     const y = -(text.points[i * 3 + 1] - text.cy);
     position.set([x, y, 0], i * 3);
 
-    // Start on a wide, flattened shell around the words, mostly behind them.
-    const theta = Math.random() * Math.PI * 2;
-    const radius = 700 + Math.random() * 900;
-    start.set([Math.cos(theta) * radius * 1.3, Math.sin(theta) * radius * 0.8, -400 - Math.random() * 1600], i * 3);
+    // Start scattered over the whole screen (a little past its edges), at mixed depths.
+    start.set([(Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 1.2, (Math.random() - 0.6) * 0.8], i * 3);
 
     color.set(text.points[i * 3 + 2] === 0 ? accent : ink, i * 3);
-    // x: assembly delay, sweeping left to right with some noise; y, z, w: free randomness
-    rand.set([(x / text.width + 0.5) * 0.6 + Math.random() * 0.4, Math.random(), Math.random(), Math.random()], i * 4);
+    // x: gather delay; y, z, w: free randomness
+    rand.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4);
   }
 
   const geometry = new THREE.BufferGeometry();
@@ -169,6 +178,8 @@ async function run() {
   geometry.setAttribute('aRand', new THREE.BufferAttribute(rand, 4));
 
   const uniforms = {
+    uSpread: { value: 0 },
+    uView: { value: new THREE.Vector2(1, 1) },
     uProgress: { value: 0 },
     uExit: { value: 0 },
     uTime: { value: 0 },
@@ -194,7 +205,8 @@ async function run() {
     const viewW = viewH * camera.aspect;
     const scale = Math.min((viewW * 0.84) / text.width, (viewH * 0.46) / text.height);
     group.scale.setScalar(scale);
-    uniforms.uCam.value = (camera.position.z / scale) * 0.92; // camera distance, in text pixels
+    uniforms.uCam.value = camera.position.z / scale; // camera distance, in text pixels
+    uniforms.uView.value.set(viewW / scale, viewH / scale); // the visible area at the letters' depth, in text pixels
     uniforms.uPx.value = step * scale * (h / viewH) * 1.05; // dot diameter in CSS px at the letters' depth
   };
   fit();
@@ -208,7 +220,7 @@ async function run() {
   };
   addEventListener('pointermove', onPointer);
 
-  const spin = { y: -0.9, x: 0.25 };
+  const spin = { y: -0.35, x: 0.12 };
   const timer = new THREE.Timer();
   timer.connect(document);
   renderer.setAnimationLoop(() => {
@@ -233,7 +245,11 @@ async function run() {
     overlay.removeEventListener('click', onClick);
 
     const speed = quick ? 0.55 : 1;
-    if (quick) animate(uniforms.uProgress.value, 1, { duration: 0.3, onUpdate: (v) => { uniforms.uProgress.value = v; } });
+    if (quick) {
+      animate(uniforms.uSpread.value, 1, { duration: 0.2, onUpdate: (v) => { uniforms.uSpread.value = v; } });
+      animate(uniforms.uProgress.value, 1, { duration: 0.3, onUpdate: (v) => { uniforms.uProgress.value = v; } });
+    }
+    animate(spin.x, 0, { duration: 0.4, onUpdate: (v) => { spin.x = v; } });
     animate(spin.y, 0, { duration: 0.4, onUpdate: (v) => { spin.y = v; } });
     root.classList.remove('has-intro'); // .rise entrances and scrolling resume now
     document.dispatchEvent(new Event('intro:end'));
@@ -256,14 +272,17 @@ async function run() {
   addEventListener('keydown', onKey);
   overlay.addEventListener('click', onClick);
 
-  // Arrive: points sweep in while the words swing round to face the viewer.
+  // Spread: the particles fade in all over the screen and drift for a moment.
+  track(animate(0, 1, { duration: 0.9, ease: 'easeOut', onUpdate: (v) => { uniforms.uSpread.value = v; } }));
   track(animate(overlay.querySelector('.intro__skip'), { opacity: [0, 1] }, { duration: 0.5, delay: 0.6 }));
-  track(animate(0, 0.25, { type: 'spring', visualDuration: 1.5, bounce: 0.3, onUpdate: (v) => { spin.x = 0.25 - v; } }));
-  track(animate(-0.9, 0, { type: 'spring', visualDuration: 1.7, bounce: 0.25, onUpdate: (v) => { spin.y = v; } }));
-  const assemble = track(animate(0, 1, {
-    duration: 2, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => { uniforms.uProgress.value = v; },
+  // Gather: they stream together into the words, which turn to face the viewer as they form.
+  const gatherAt = 0.8;
+  track(animate(0.12, 0, { type: 'spring', visualDuration: 2, bounce: 0.25, delay: gatherAt, onUpdate: (v) => { spin.x = v; } }));
+  track(animate(-0.35, 0, { type: 'spring', visualDuration: 2.2, bounce: 0.2, delay: gatherAt, onUpdate: (v) => { spin.y = v; } }));
+  const gather = track(animate(0, 1, {
+    duration: 2.2, delay: gatherAt, ease: [0.4, 0, 0.2, 1], onUpdate: (v) => { uniforms.uProgress.value = v; },
   }));
-  await assemble;
+  await gather;
   if (leaving) return;
   await new Promise((resolve) => setTimeout(resolve, 700)); // hold
   leave();
