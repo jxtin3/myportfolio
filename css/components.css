@@ -3,7 +3,6 @@
 /* Header */
 .site-header { position: sticky; top: 0; z-index: var(--z-header); background: var(--bg); border-bottom: 1px solid var(--border); }
 .site-header .container { display: flex; align-items: center; gap: var(--space-4); height: var(--header-h); }
-.brand { font-weight: 700; letter-spacing: -0.02em; }
 .nav { display: flex; gap: var(--space-4); margin-left: auto; font-size: var(--text-sm); }
 .nav a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--muted); transition: color var(--dur-fast); }
 .nav a:hover, .nav a[aria-current] { color: var(--text); }
@@ -65,7 +64,7 @@ a.project__cover:hover > * { transform: scale(1.02); }
 .vt-title { view-transition-name: gobike-title; }
 
 /* Case study: big numbers, screenshot slots, closing link */
-.stat { display: block; font-size: var(--text-2xl); font-weight: 600; line-height: var(--leading-tight); letter-spacing: -0.02em; }
+.stat { display: block; font-variant-numeric: tabular-nums; font-size: var(--text-2xl); font-weight: 600; line-height: var(--leading-tight); letter-spacing: -0.02em; }
 .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6) var(--gutter); }
 .shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: calc(var(--radius) * 2); }
 .shot figcaption { margin-top: var(--space-3); }
